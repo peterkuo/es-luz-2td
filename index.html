@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es" data-region="ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f3ec">
+  <meta name="description" content="Simulador Factura de la Luz 2.0TD España 2026: doble potencia contratada (P1 Punta y P2 Valle), energía en 3 periodos (Punta/Llano/Valle), peajes CNMC y cargos MITECO 2026, IEE 5,11269632 %, alquiler de contador e IVA 21 % 100 % local.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simulador Factura de la Luz 2.0TD (ES 2026)">
+  <meta property="og:description" content="Calcula tu factura eléctrica 2.0TD 2026 en España con doble potencia P1/P2, tramos Punta/Llano/Valle, IEE 5,11269632 %, IVA 21 % y ahorro anual potencial.">
+  <title>Factura de la Luz 2.0TD</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="ES">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <strong id="appTitle" data-text="appTitle">Factura de la Luz 2.0TD</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">ES · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Deshacer" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Rehacer" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Ayuda y tarifas" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Peajes CNMC y cargos MITECO vigentes para 2026 (desde 01/01/2026), IEE 5,11269632 % e IVA 21 %. A partir de 2027 comprueba las nuevas resoluciones en el BOE.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Los ajustes guardados tenían un formato incompatible. Se han cargado valores seguros.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Restablecer datos guardados</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Error inesperado. Restablece los valores o recarga la página.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Restablecer</button>
+    </div>
+
+    <div class="workbench-grid">
+      <div class="results-col">
+        <section class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span class="label" data-text="heroLabel">Factura mensual estimada (30 días · IVA 21 % incl.)</span>
+            <span id="statusPill" class="status-pill" data-status="ok">Efectivo 0,217 €/kWh · IEE 5,11 % + IVA 21 %</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="totalMonthlyOut" dir="ltr">64,99 € / mes</output>
+            <span id="totalAnnualOut" class="sub-metric num" dir="ltr">779,88 € / año</span>
+          </div>
+
+          <div class="compare-bars" aria-hidden="true">
+            <div class="bar-row">
+              <span class="bar-label" data-text="barPotenciaLabel">Potencia P1+P2</span>
+              <div class="bar-track"><span id="barPotenciaFill" class="bar-fill bar-pot" style="width:31%"></span></div>
+              <strong id="barPotenciaVal" class="bar-val num" dir="ltr">11,92 €</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barEnergiaLabel">Energía P1/P2/P3</span>
+              <div class="bar-track"><span id="barEnergiaFill" class="bar-fill bar-en" style="width:100%"></span></div>
+              <strong id="barEnergiaVal" class="bar-val num accent-text" dir="ltr">38,41 €</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barTaxesLabel">IEE + IVA + Alq.</span>
+              <div class="bar-track"><span id="barTaxesFill" class="bar-fill bar-tax" style="width:38%"></span></div>
+              <strong id="barTaxesVal" class="bar-val num" dir="ltr">14,66 €</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiPotenciaLabel">Término de Potencia</span>
+              <strong id="kpiPotenciaOut" class="num" dir="ltr">11,92 €</strong>
+              <small id="kpiPotenciaSub" class="cell-sub num" dir="ltr">P1 11,65 € + P2 0,27 € (30/365 d)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiEnergiaLabel">Término de Energía</span>
+              <strong id="kpiEnergiaOut" class="num" dir="ltr">38,41 €</strong>
+              <small id="kpiEnergiaSub" class="cell-sub num" dir="ltr">P1 17,55 € · P2 9,38 € · P3 11,48 €</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiTaxesLabel">Impuestos + Contador</span>
+              <strong id="kpiTaxesOut" class="num" dir="ltr">14,66 €</strong>
+              <small id="kpiTaxesSub" class="cell-sub num" dir="ltr">IEE 2,57 € · Alq. 0,81 € · IVA 11,28 €</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiSavingsLabel">Ahorro potencial / año</span>
+              <strong id="kpiSavingsOut" class="num accent-text" dir="ltr">119,88 € / año</strong>
+              <small id="kpiSavingsSub" class="cell-sub num" dir="ltr">−1,15 kW P1: 44,40 € · 15 pp (45 kWh/mes): 75,48 €</small>
+            </div>
+          </div>
+
+          <p id="insightBanner" class="insight-banner"></p>
+        </section>
+
+        <section class="card actions-card">
+          <p class="statutory-bar" data-text="formulaRuleBar">Aritmética exacta en céntimos (BigInt HALF_UP) · CNMC/MITECO 2026 · IEE 5,11269632 % · IVA 21 %</p>
+          <div class="trace-meta" dir="ltr">
+            <span data-text="traceLabel">Normativa activa:</span>
+            <code id="traceRuleVal">es-luz-2td-2026 · 2026-12-30</code>
+          </div>
+
+          <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-text="shareIncludeScenarioLabel">Incluir mi potencia, consumo, precios y enlace # al compartir</span>
+          </button>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+              <span data-text="shareResultBtn">Compartir</span>
+            </button>
+            <button id="copySummary" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copySummary">Copiar</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+            <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Imprimir</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Restablecer</button>
+          </div>
+
+          <div id="copyFallbackBox" class="copy-fallback" hidden>
+            <div class="copy-fallback-head">
+              <label for="copyFallbackArea" data-text="copyManualHint">Selecciona y copia el desglose:</label>
+              <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Cerrar</button>
+            </div>
+            <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+
+      <div class="controls-col">
+        <section class="card controls-card">
+          <div class="field preset-field">
+            <span class="label" data-text="presetLabel">Perfiles domésticos (ES 2026 · Tarifa 2.0TD ≤ 15 kW)</span>
+            <div class="preset-grid" role="group">
+              <button id="presetPisoBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetPiso">Piso · 3,45 kW</button>
+              <button id="presetHogarBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetHogar">Hogar · 4,60 kW</button>
+              <button id="presetFamiliaBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetFamilia">Familia · 5,75</button>
+              <button id="presetEvDualBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetEvDual">EV · 3,45/7,30</button>
+            </div>
+          </div>
+
+          <div class="statutory-box">
+            <strong data-text="statutoryBoxTitle">2026 Regulado 2.0TD: Potencia P1 30,817 €/kW·año (≤10 kW PVPC) · P2 0,725 €/kW·año</strong>
+            <small data-text="statutoryBoxDetail">Peajes CNMC (18/12/2025) + Cargos MITECO (Orden TED/1524/2025) + margen PVPC 3,113 € en P1 (omitido si >10 kW, RD 216/2014) · IEE 5,11269632 % (mín. 1 €/MWh) · Alquiler 0,81 €/mes · IVA 21 %.</small>
+          </div>
+
+          <div class="num-grid">
+            <div class="field">
+              <label for="p1KwInput" class="label" data-text="p1KwLabel">Potencia P1 Punta (kW)</label>
+              <div class="stepper">
+                <button id="p1KwDown" type="button" aria-label="-0.50 kW" data-text="stepHalfDown">−0,5</button>
+                <input size="1" id="p1KwInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="15,00" value="4,60" dir="ltr">
+                <button id="p1KwUp" type="button" aria-label="+0.50 kW" data-text="stepHalfUp">+0,5</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p2KwInput" class="label" data-text="p2KwLabel">Potencia P2 Valle (kW)</label>
+              <div class="stepper">
+                <button id="p2KwDown" type="button" aria-label="-0.50 kW" data-text="stepHalfDown">−0,5</button>
+                <input size="1" id="p2KwInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="15,00" value="4,60" dir="ltr">
+                <button id="p2KwUp" type="button" aria-label="+0.50 kW" data-text="stepHalfUp">+0,5</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-head">
+            <span id="llanoInlineHint" class="label">Reparto horario (P2 Llano automático: 25 %)</span>
+          </div>
+
+          <div class="num-grid-3">
+            <div class="field">
+              <label for="monthlyKwhInput" class="label" data-text="monthlyKwhLabel">Consumo (kWh/mes)</label>
+              <div class="stepper">
+                <button id="kwhDown" type="button" aria-label="-50 kWh">−50</button>
+                <input size="1" id="monthlyKwhInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="5000" value="300" dir="ltr">
+                <button id="kwhUp" type="button" aria-label="+50 kWh">+50</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="puntaPctInput" class="label" data-text="puntaPctLabel">% Punta (P1)</label>
+              <div class="stepper">
+                <button id="puntaDown" type="button" aria-label="-5%">−5</button>
+                <input size="1" id="puntaPctInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="100" value="30" dir="ltr">
+                <button id="puntaUp" type="button" aria-label="+5%">+5</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="vallePctInput" class="label" data-text="vallePctLabel">% Valle (P3)</label>
+              <div class="stepper">
+                <button id="valleDown" type="button" aria-label="-5%">−5</button>
+                <input size="1" id="vallePctInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="100" value="45" dir="ltr">
+                <button id="valleUp" type="button" aria-label="+5%">+5</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-head">
+            <span class="label" data-text="priceGroupLabel">Precio energía sin impuestos (€/kWh · editable PVPC / Mercado Libre)</span>
+          </div>
+
+          <div class="num-grid-3">
+            <div class="field">
+              <label for="priceP1Input" class="label" data-text="priceP1Label">P1 Punta (€/kWh)</label>
+              <div class="stepper">
+                <button id="priceP1Down" type="button" aria-label="-0.010 €/kWh">−</button>
+                <input size="1" id="priceP1Input" type="text" inputmode="decimal" autocomplete="off" data-min="0,000" data-max="1,500" value="0,195" dir="ltr">
+                <button id="priceP1Up" type="button" aria-label="+0.010 €/kWh">+</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="priceP2Input" class="label" data-text="priceP2Label">P2 Llano (€/kWh)</label>
+              <div class="stepper">
+                <button id="priceP2Down" type="button" aria-label="-0.010 €/kWh">−</button>
+                <input size="1" id="priceP2Input" type="text" inputmode="decimal" autocomplete="off" data-min="0,000" data-max="1,500" value="0,125" dir="ltr">
+                <button id="priceP2Up" type="button" aria-label="+0.010 €/kWh">+</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="priceP3Input" class="label" data-text="priceP3Label">P3 Valle (€/kWh)</label>
+              <div class="stepper">
+                <button id="priceP3Down" type="button" aria-label="-0.010 €/kWh">−</button>
+                <input size="1" id="priceP3Input" type="text" inputmode="decimal" autocomplete="off" data-min="0,000" data-max="1,500" value="0,085" dir="ltr">
+                <button id="priceP3Up" type="button" aria-label="+0.010 €/kWh">+</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Ayuda y tarifas</h2>
+      <button id="close" aria-label="Cerrar">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Idioma</label>
+      <select id="language" aria-label="Idioma"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Compartir enlace de la app</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Tarifa regulada 2.0TD 2026 (CNMC, MITECO y AEAT)</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Ámbito, tramos horarios y optimización 2.0TD</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Aviso legal y privacidad local</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Buscar e instalar actualizaciones</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="es-luz-2td.html">
+      <span data-text="download">Descargar HTML sin conexión</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Historial de versiones</summary>
+      <div class="current-version"><span data-text="pastCurrent">Versión actual</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Ver todas las versiones</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Más apps de TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=es-luz-2td&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Reportar problema / sugerencia / idea</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Deshacer</button>
+  </div>
+</body>
+</html>

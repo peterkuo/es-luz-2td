@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "ES-LUZ-AMOUNT-001: Exact Euro cents / 2-decimal values (0,00 .. 500,00) with Spanish decimal comma, rejecting grouping dots (1.000) and >2 decimal places (4,605)",
+      "regional": true
+    },
+    "p1KwField": {
+      "kind": "field",
+      "basis": "ES-LUZ-FIELD-P1KW-001: Potencia P1 accepts 0,00..15,00 kW and retracts on negatives, >15,00 (outside 2.0TD), or >2 decimals",
+      "regional": true
+    },
+    "monthlyKwhField": {
+      "kind": "field",
+      "basis": "ES-LUZ-FIELD-KWH-001: Monthly consumption accepts integer 0..5000 kWh and retracts on decimals, negatives, or >5000",
+      "regional": true
+    },
+    "vallePctSplitField": {
+      "kind": "field",
+      "basis": "ES-LUZ-FIELD-SPLIT-001: Valle % rejects puntaPct + vallePct > 100 without silent clamping (with default puntaPct=30, 71% fails while 70% gives 0% Llano)",
+      "regional": true
+    },
+    "priceP1Field": {
+      "kind": "field",
+      "basis": "ES-LUZ-FIELD-PRICEP1-001: Energy price P1 accepts 0,000..1,500 EUR/kWh (3 decimals) and retracts on >3 decimals or out-of-range values",
+      "regional": true
+    },
+    "zeroKwhDivisionGuard": {
+      "kind": "boundary",
+      "basis": "ES-LUZ-BOUNDARY-ZERO-KWH: Transitioning monthlyKwh 0 -> 1 -> 2 activates consumption cleanly without division by zero",
+      "regional": true
+    },
+    "powerDropThreshold115": {
+      "kind": "boundary",
+      "basis": "ES-LUZ-BOUNDARY-P1-DROP-115: Crossing p1Kw 1,14 -> 1,15 -> 1,16 kW caps 12x30-day counterfactual P1-drop savings at 4440 cents (44.40 EUR/yr)",
+      "regional": true
+    },
+    "pvpcCap10Kw": {
+      "kind": "boundary",
+      "basis": "ES-LUZ-BOUNDARY-PVPC-10KW: Crossing p1Kw 9,99 -> 10,00 -> 10,01 kW removes the 3.113 EUR/kW*yr PVPC margin above 10 kW per RD 216/2014",
+      "regional": true
+    },
+    "periodSplitExact100": {
+      "kind": "boundary",
+      "basis": "ES-LUZ-BOUNDARY-SPLIT-100: With puntaPct=30, vallePct 69 -> 70 -> 71 transitions llanoPct 1 -> 0 -> invalid (null)",
+      "regional": true
+    }
+  }
+}
