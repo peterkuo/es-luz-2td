@@ -1,8 +1,8 @@
 'use strict';
 
-// Single-source-of-truth adapter delegating all Spain 2026 Regulated 2.0TD Residential
-// Electricity Bill calculations (CNMC Peajes + MITECO Cargos + PVPC margin + IEE 5.11269632%
-// + Alquiler contador + 21% IVA + dual-power & load-shifting optimization) to calculator-kit + descriptor.
+// Single-source-of-truth adapter delegating all Spain 2027 (+ 2026 historical) Regulated 2.0TD Residential
+// Electricity Bill calculations (CNMC Peajes + MITECO Cargos + PVPC margin + IEE 5.11269632% / 2026 RDL 7/2026 0.5%
+// + Alquiler contador + IVA + dual-power & load-shifting optimization) to calculator-kit + descriptor.
 const EsLuzCalc = (() => {
 const isNodeCjs = typeof module !== 'undefined' && typeof require === 'function';
 const CK = isNodeCjs
@@ -17,8 +17,8 @@ if (!CK || !DESCRIPTOR) {
 }
 
 const kitEngine = CK.createCalculatorEngine(DESCRIPTOR);
-const ES_PARAMS = DESCRIPTOR.params.es2026;
-const ACTIVE_RULESET = DESCRIPTOR.ruleSets[0];
+const ES_PARAMS = DESCRIPTOR.params.es2027;
+const ACTIVE_RULESET = DESCRIPTOR.ruleSets[DESCRIPTOR.ruleSets.length - 1];
 
 const LAW_META = Object.freeze({
   region: 'ES',

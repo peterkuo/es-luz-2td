@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f6f3ec">
-  <meta name="description" content="Simulador Factura de la Luz 2.0TD España 2026: doble potencia contratada (P1 Punta y P2 Valle), energía en 3 periodos (Punta/Llano/Valle), peajes CNMC y cargos MITECO 2026, IEE 5,11269632 %, alquiler de contador e IVA 21 % 100 % local.">
+  <meta name="description" content="Simulador Factura de la Luz 2.0TD España 2027: doble potencia contratada (P1 Punta y P2 Valle), energía en 3 periodos (Punta/Llano/Valle), peajes CNMC y cargos MITECO 2027, IEE 5,11269632 %, alquiler de contador e IVA 21 % 100 % local.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Simulador Factura de la Luz 2.0TD (ES 2026)">
-  <meta property="og:description" content="Calcula tu factura eléctrica 2.0TD 2026 en España con doble potencia P1/P2, tramos Punta/Llano/Valle, IEE 5,11269632 %, IVA 21 % y ahorro anual potencial.">
+  <meta property="og:title" content="Simulador Factura de la Luz 2.0TD (ES 2027)">
+  <meta property="og:description" content="Calcula tu factura eléctrica 2.0TD 2027 en España con doble potencia P1/P2, tramos Punta/Llano/Valle, IEE 5,11269632 %, IVA 21 % y ahorro anual potencial.">
   <title>Factura de la Luz 2.0TD</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -33,7 +33,7 @@
         <div class="title-row">
           <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
           <strong id="appTitle" data-text="appTitle">Factura de la Luz 2.0TD</strong>
-          <span class="region-pill" dir="ltr" data-text="regionBadge">ES · 2026</span>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">ES · 2027</span>
         </div>
         <span class="ver-wrap" dir="ltr">
           <small id="version"></small>
@@ -49,7 +49,7 @@
     </header>
 
     <div id="lawReview" class="law-banner" role="status" hidden>
-      <span data-text="lawReviewText">Peajes CNMC y cargos MITECO vigentes para 2026 (desde 01/01/2026), IEE 5,11269632 % e IVA 21 %. A partir de 2027 comprueba las nuevas resoluciones en el BOE.</span>
+      <span data-text="lawReviewText">Peajes CNMC (BOE-A-2026-27471) y cargos MITECO (Orden TED/1395/2026) vigentes para 2027 (desde 01/01/2027), IEE 5,11269632 % e IVA 21 %. A partir de 2028 comprueba las nuevas resoluciones en el BOE.</span>
     </div>
 
     <div id="storageBanner" class="storage-banner" role="status" hidden>
@@ -67,19 +67,19 @@
         <section class="card hero-card" aria-live="polite">
           <div class="hero-head">
             <span class="label" data-text="heroLabel">Factura mensual estimada (30 días · IVA 21 % incl.)</span>
-            <span id="statusPill" class="status-pill" data-status="ok">Efectivo 0,217 €/kWh · IEE 5,11 % + IVA 21 %</span>
+            <span id="statusPill" class="status-pill" data-status="ok">Efectivo 0,216 €/kWh · IEE 5,11 % + IVA 21 %</span>
           </div>
 
           <div class="hero-metric">
-            <output id="totalMonthlyOut" dir="ltr">64,99 € / mes</output>
-            <span id="totalAnnualOut" class="sub-metric num" dir="ltr">779,88 € / año</span>
+            <output id="totalMonthlyOut" dir="ltr">64,77 € / mes</output>
+            <span id="totalAnnualOut" class="sub-metric num" dir="ltr">777,24 € / año</span>
           </div>
 
           <div class="compare-bars" aria-hidden="true">
             <div class="bar-row">
               <span class="bar-label" data-text="barPotenciaLabel">Potencia P1+P2</span>
               <div class="bar-track"><span id="barPotenciaFill" class="bar-fill bar-pot" style="width:31%"></span></div>
-              <strong id="barPotenciaVal" class="bar-val num" dir="ltr">11,92 €</strong>
+              <strong id="barPotenciaVal" class="bar-val num" dir="ltr">11,75 €</strong>
             </div>
             <div class="bar-row">
               <span class="bar-label" data-text="barEnergiaLabel">Energía P1/P2/P3</span>
@@ -89,15 +89,15 @@
             <div class="bar-row">
               <span class="bar-label" data-text="barTaxesLabel">IEE + IVA + Alq.</span>
               <div class="bar-track"><span id="barTaxesFill" class="bar-fill bar-tax" style="width:38%"></span></div>
-              <strong id="barTaxesVal" class="bar-val num" dir="ltr">14,66 €</strong>
+              <strong id="barTaxesVal" class="bar-val num" dir="ltr">14,61 €</strong>
             </div>
           </div>
 
           <div class="hero-foot-grid">
             <div class="foot-cell">
               <span class="muted" data-text="kpiPotenciaLabel">Término de Potencia</span>
-              <strong id="kpiPotenciaOut" class="num" dir="ltr">11,92 €</strong>
-              <small id="kpiPotenciaSub" class="cell-sub num" dir="ltr">P1 11,65 € + P2 0,27 € (30/365 d)</small>
+              <strong id="kpiPotenciaOut" class="num" dir="ltr">11,75 €</strong>
+              <small id="kpiPotenciaSub" class="cell-sub num" dir="ltr">P1 11,48 € + P2 0,27 € (30/365 d)</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiEnergiaLabel">Término de Energía</span>
@@ -106,13 +106,13 @@
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiTaxesLabel">Impuestos + Contador</span>
-              <strong id="kpiTaxesOut" class="num" dir="ltr">14,66 €</strong>
-              <small id="kpiTaxesSub" class="cell-sub num" dir="ltr">IEE 2,57 € · Alq. 0,81 € · IVA 11,28 €</small>
+              <strong id="kpiTaxesOut" class="num" dir="ltr">14,61 €</strong>
+              <small id="kpiTaxesSub" class="cell-sub num" dir="ltr">IEE 2,56 € · Alq. 0,81 € · IVA 11,24 €</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiSavingsLabel">Ahorro potencial / año</span>
-              <strong id="kpiSavingsOut" class="num accent-text" dir="ltr">119,88 € / año</strong>
-              <small id="kpiSavingsSub" class="cell-sub num" dir="ltr">−1,15 kW P1: 44,40 € · 15 pp (45 kWh/mes): 75,48 €</small>
+              <strong id="kpiSavingsOut" class="num accent-text" dir="ltr">119,16 € / año</strong>
+              <small id="kpiSavingsSub" class="cell-sub num" dir="ltr">−1,15 kW P1: 43,68 € · 15 pp (45 kWh/mes): 75,48 €</small>
             </div>
           </div>
 
@@ -120,10 +120,10 @@
         </section>
 
         <section class="card actions-card">
-          <p class="statutory-bar" data-text="formulaRuleBar">Aritmética exacta en céntimos (BigInt HALF_UP) · CNMC/MITECO 2026 · IEE 5,11269632 % · IVA 21 %</p>
+          <p class="statutory-bar" data-text="formulaRuleBar">Aritmética exacta en céntimos (BigInt HALF_UP) · CNMC/MITECO 2027 · IEE 5,11269632 % · IVA 21 %</p>
           <div class="trace-meta" dir="ltr">
             <span data-text="traceLabel">Normativa activa:</span>
-            <code id="traceRuleVal">es-luz-2td-2026 · 2026-12-30</code>
+            <code id="traceRuleVal">es-luz-2td-2027 · 2027-01-01</code>
           </div>
 
           <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
@@ -160,7 +160,7 @@
       <div class="controls-col">
         <section class="card controls-card">
           <div class="field preset-field">
-            <span class="label" data-text="presetLabel">Perfiles domésticos (ES 2026 · Tarifa 2.0TD ≤ 15 kW)</span>
+            <span class="label" data-text="presetLabel">Perfiles domésticos (ES 2027 · Tarifa 2.0TD ≤ 15 kW)</span>
             <div class="preset-grid" role="group">
               <button id="presetPisoBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetPiso">Piso · 3,45 kW</button>
               <button id="presetHogarBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetHogar">Hogar · 4,60 kW</button>
@@ -170,8 +170,8 @@
           </div>
 
           <div class="statutory-box">
-            <strong data-text="statutoryBoxTitle">2026 Regulado 2.0TD: Potencia P1 30,817 €/kW·año (≤10 kW PVPC) · P2 0,725 €/kW·año</strong>
-            <small data-text="statutoryBoxDetail">Peajes CNMC (18/12/2025) + Cargos MITECO (Orden TED/1524/2025) + margen PVPC 3,113 € en P1 (omitido si >10 kW, RD 216/2014) · IEE 5,11269632 % (mín. 1 €/MWh) · Alquiler 0,81 €/mes · IVA 21 %.</small>
+            <strong data-text="statutoryBoxTitle">2027 Regulado 2.0TD: Potencia P1 30,362 €/kW·año (≤10 kW PVPC) · P2 0,701 €/kW·año</strong>
+            <small data-text="statutoryBoxDetail">Peajes CNMC (23/12/2026) + Cargos MITECO (Orden TED/1395/2026) + margen PVPC 3,113 € en P1 (omitido si >10 kW, RD 216/2014) · IEE 5,11269632 % (mín. 1 €/MWh) · Alquiler 0,81 €/mes · IVA 21 %.</small>
           </div>
 
           <div class="num-grid">
@@ -281,7 +281,7 @@
     </button>
 
     <section class="help-section">
-      <h3 data-text="rulesHeading">Tarifa regulada 2.0TD 2026 (CNMC, MITECO y AEAT)</h3>
+      <h3 data-text="rulesHeading">Tarifa regulada 2.0TD 2027 (CNMC, MITECO y AEAT)</h3>
       <p data-text="rulesBody"></p>
     </section>
 

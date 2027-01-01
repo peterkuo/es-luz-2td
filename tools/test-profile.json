@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "status": "confirmed",
   "device": "general",
-  "checkedVersion": "v001",
+  "checkedVersion": "v003",
   "sources": [
     {
       "id": "devices",
       "kind": "approved",
       "source": "webapp-kit/design.md",
       "section": "適用範圍與裝置優先順序",
-      "scope": "西班牙 2026 2.0TD 住宅電費模擬（雙契約功率 P1/P2 + 三時段電能 + 5.11269632% IEE + 智慧電表租金 + 21% IVA + 降功率與離峰移轉節費）之桌機雙欄一屏、手機觸控與 A4 列印",
+      "scope": "西班牙 2027（保留 2026 歷史規則）2.0TD 住宅電費模擬（雙契約功率 P1/P2 + 三時段電能 + 5.11269632% IEE + 智慧電表租金 + 21% IVA + 降功率與離峰移轉節費）之桌機雙欄一屏、手機觸控與 A4 列印",
       "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機直橫向觸控與離線單檔",
       "version": "R219 r3"
     }
@@ -17,7 +17,7 @@
   "tasks": [
     {
       "id": "es-2td-bill-optimization",
-      "name": "試算西班牙 2026 2.0TD 住宅 30 天電費帳單明細（功率 P1/P2、三時段電能、IEE 5.11269632%、電表租金、21% IVA）與降功率／離峰移轉年省空間",
+      "name": "試算西班牙 2027（含 2026 歷史）2.0TD 住宅 30 天電費帳單明細（功率 P1/P2、三時段電能、IEE 5.11269632%、電表租金、21% IVA）與降功率／離峰移轉年省空間",
       "sources": [
         "devices"
       ],

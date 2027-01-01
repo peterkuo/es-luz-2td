@@ -52,7 +52,7 @@
     },
     "powerDropThreshold115": {
       "kind": "boundary",
-      "basis": "ES-LUZ-BOUNDARY-P1-DROP-115: Crossing p1Kw 1,14 -> 1,15 -> 1,16 kW caps 12x30-day counterfactual P1-drop savings at 4440 cents (44.40 EUR/yr)",
+      "basis": "ES-LUZ-BOUNDARY-P1-DROP-115: Crossing p1Kw 1,14 -> 1,15 -> 1,16 kW caps power-drop step at 1,15 kW (43.20 -> 43.68 -> 43.92 EUR/yr due to 1-cent rounding)",
       "regional": true
     },
     "pvpcCap10Kw": {

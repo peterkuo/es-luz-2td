@@ -55,8 +55,8 @@ test('(A) class ES region UI: es + en locales, complete labels, safe fallback to
   assert.equal(detectLanguage([], 'de-DE'), 'en');
 });
 
-test('Spain 2026 2.0TD electricity bill statutory accuracy, IEE exclusion on meter, and split validation', () => {
-  // 1. Default Hogar 4.60 kW / 300 kWh (30/25/45)
+test('Spain 2027 (+ 2026 historical) 2.0TD electricity bill statutory accuracy, IEE exclusion on meter, and split validation', () => {
+  // 1. Default Hogar 4.60 kW / 300 kWh (30/25/45) under active 2027 rules
   const hogar = computeBill2TD({
     p1Kw: '4,60',
     p2Kw: '4,60',
@@ -69,22 +69,22 @@ test('Spain 2026 2.0TD electricity bill statutory accuracy, IEE exclusion on met
   });
   assert.equal(hogar.ok, true);
   assert.equal(hogar.llanoPct, 25);
-  assert.equal(hogar.potenciaP1Cents, 1165);
+  assert.equal(hogar.potenciaP1Cents, 1148);
   assert.equal(hogar.potenciaP2Cents, 27);
-  assert.equal(hogar.potenciaTotalCents, 1192);
+  assert.equal(hogar.potenciaTotalCents, 1175);
   assert.equal(hogar.energiaTotalCents, 3841);
-  assert.equal(hogar.ieeCents, 257);
+  assert.equal(hogar.ieeCents, 256);
   assert.equal(hogar.alquilerCents, 81);
-  assert.equal(hogar.ivaCents, 1128);
-  assert.equal(hogar.totalMonthlyCents, 6499);
-  assert.equal(hogar.totalAnnualCents, 77988);
-  assert.equal(hogar.effectiveGrossMilliEur, 217);
+  assert.equal(hogar.ivaCents, 1124);
+  assert.equal(hogar.totalMonthlyCents, 6477);
+  assert.equal(hogar.totalAnnualCents, 77724);
+  assert.equal(hogar.effectiveGrossMilliEur, 216);
   assert.equal(hogar.pvpcEligible, true);
   assert.equal(hogar.ieeMinApplied, false);
-  assert.equal(hogar.optPowerGrossAnnualCents, 4440);
+  assert.equal(hogar.optPowerGrossAnnualCents, 4368);
   assert.equal(hogar.optShiftKwhCenti, 4500);
   assert.equal(hogar.optShiftGrossAnnualCents, 7548);
-  assert.equal(hogar.optTotalAnnualCents, 11988);
+  assert.equal(hogar.optTotalAnnualCents, 11916);
 
   // 1b. Exact counterfactual reconciliation for BOTH power drop and load shift
   const dropped = computeBill2TD({ p1Kw: '3,45', p2Kw: '4,60', monthlyKwh: '300', puntaPct: '30', vallePct: '45' });
@@ -92,10 +92,10 @@ test('Spain 2026 2.0TD electricity bill statutory accuracy, IEE exclusion on met
   const shifted = computeBill2TD({ p1Kw: '4,60', p2Kw: '4,60', monthlyKwh: '300', puntaPct: '15', vallePct: '60' });
   assert.equal((hogar.totalMonthlyCents - shifted.totalMonthlyCents) * 12, hogar.optShiftGrossAnnualCents);
 
-  // 1c. Cross-10kW PVPC boundary counterfactual reconciliation (10.50 kW -> 9.35 kW = 3.48 EUR/yr)
+  // 1c. Cross-10kW PVPC boundary counterfactual reconciliation (10.50 kW -> 9.35 kW = 2.88 EUR/yr in 2027)
   const at1050 = computeBill2TD({ p1Kw: '10,50', p2Kw: '4,60', monthlyKwh: '300', puntaPct: '30', vallePct: '45' });
   const at935 = computeBill2TD({ p1Kw: '9,35', p2Kw: '4,60', monthlyKwh: '300', puntaPct: '30', vallePct: '45' });
-  assert.equal(at1050.optPowerGrossAnnualCents, 348);
+  assert.equal(at1050.optPowerGrossAnnualCents, 288);
   assert.equal((at1050.totalMonthlyCents - at935.totalMonthlyCents) * 12, at1050.optPowerGrossAnnualCents);
 
   // 1d. P2-02: 1 kWh shift display never shows "0 kWh" alongside non-zero savings
@@ -117,9 +117,9 @@ test('Spain 2026 2.0TD electricity bill statutory accuracy, IEE exclusion on met
     priceP3: '0,085'
   });
   assert.equal(ev.ok, true);
-  assert.equal(ev.potenciaP1Cents, 874);
-  assert.equal(ev.potenciaP2Cents, 44);
-  assert.equal(ev.totalMonthlyCents, 10153);
+  assert.equal(ev.potenciaP1Cents, 861);
+  assert.equal(ev.potenciaP2Cents, 42);
+  assert.equal(ev.totalMonthlyCents, 10134);
   assert.equal(ev.effectiveGrossMilliEur, 156);
 
   // 3. Zero kWh guard
@@ -127,7 +127,7 @@ test('Spain 2026 2.0TD electricity bill statutory accuracy, IEE exclusion on met
   assert.equal(zeroKwh.ok, true);
   assert.equal(zeroKwh.hasConsumption, false);
   assert.equal(zeroKwh.effectiveGrossMilliEur, 0);
-  assert.equal(zeroKwh.totalMonthlyCents, 1614);
+  assert.equal(zeroKwh.totalMonthlyCents, 1592);
 
   // 4. Zero kW + Zero kWh proves Alquiler (0.81 EUR) incurs 21% IVA (0.17 EUR) but NOT IEE (0.00 EUR)
   const meterOnly = computeBill2TD({ p1Kw: '0,00', p2Kw: '0,00', monthlyKwh: '0' });
@@ -161,8 +161,23 @@ test('Spain 2026 2.0TD electricity bill statutory accuracy, IEE exclusion on met
   const over10 = computeBill2TD({ p1Kw: '10,01', p2Kw: '4,60' });
   assert.equal(at10.pvpcEligible, true);
   assert.equal(over10.pvpcEligible, false);
-  assert.equal(at10.potenciaP1Cents, 2533);
-  assert.equal(over10.potenciaP1Cents, 2279);
+  assert.equal(at10.potenciaP1Cents, 2496);
+  assert.equal(over10.potenciaP1Cents, 2242);
+
+  // 8. Historical 2026 & RDL 7/2026 (22 Mar - 31 May 2026) boundary checks
+  const base4kw = { p1Kw: '4,00', p2Kw: '4,00', monthlyKwh: '300', puntaPct: '25', vallePct: '25', priceP1: '0,200', priceP2: '0,150', priceP3: '0,100' };
+  const histMar21 = computeBill2TD({ ...base4kw, evaluationDate: '2026-03-21' });
+  assert.equal(histMar21.totalMonthlyCents, 7140);
+  const histMar22 = computeBill2TD({ ...base4kw, evaluationDate: '2026-03-22' });
+  assert.equal(histMar22.ieeMinApplied, true);
+  assert.equal(histMar22.ieeCents, 30);
+  assert.equal(histMar22.ivaCents, 565);
+  assert.equal(histMar22.totalMonthlyCents, 6213);
+  const histMay31Over10 = computeBill2TD({ ...base4kw, p1Kw: '11,00', evaluationDate: '2026-05-31' });
+  assert.equal(histMay31Over10.ieeMinApplied, false);
+  assert.equal(histMay31Over10.ieeCents, 35);
+  assert.equal(histMay31Over10.ivaCents, 1500);
+  assert.equal(histMay31Over10.totalMonthlyCents, 8645);
 });
 
 test('strict parsers & sign-after-rounding fmtEuro', () => {
@@ -181,12 +196,12 @@ test('strict parsers & sign-after-rounding fmtEuro', () => {
 
 test('LAW_META statutory metadata and reviewDue boundary', () => {
   assert.equal(LAW_META.region, 'ES');
-  assert.equal(LAW_META.taxYear, 2026);
-  assert.equal(LAW_META.effectiveFrom, '2026-01-01');
-  assert.equal(LAW_META.reviewDue, '2027-01-01');
-  assert.equal(LAW_META.officialUrl, 'https://www.boe.es/eli/es/o/2025/12/23/ted1524');
+  assert.equal(LAW_META.taxYear, 2027);
+  assert.equal(LAW_META.effectiveFrom, '2027-01-01');
+  assert.equal(LAW_META.reviewDue, '2028-01-01');
+  assert.equal(LAW_META.officialUrl, 'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-27419');
 
-  const dueDay = new Date('2027-01-01T00:00:00');
+  const dueDay = new Date('2028-01-01T00:00:00');
   assert.equal(isLawReviewDue(new Date(+dueDay - 1)), false);
   assert.equal(isLawReviewDue(dueDay), true);
   assert.equal(isLawReviewDue(new Date(+dueDay + 86400000)), true);

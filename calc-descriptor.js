@@ -14,33 +14,51 @@
   "LAW_META": {
     "region": "ES",
     "jurisdiction": "ES-Peninsula",
-    "taxYear": 2026,
-    "effectiveFrom": "2026-01-01",
-    "effectiveTo": "2026-12-31",
-    "reviewDue": "2027-01-01",
+    "taxYear": 2027,
+    "effectiveFrom": "2027-01-01",
+    "effectiveTo": "2027-12-31",
+    "reviewDue": "2028-01-01",
     "authority": "CNMC · MITECO · Agencia Tributaria (AEAT)",
-    "officialUrl": "https://www.boe.es/eli/es/o/2025/12/23/ted1524",
-    "checkedAt": "2026-12-30",
+    "officialUrl": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-27419",
+    "checkedAt": "2027-01-01",
     "timeZone": "Europe/Madrid",
     "sources": [
-      "CNMC Resolución de 18 de diciembre de 2025 (peajes de acceso 2026 tarifa 2.0TD ≤ 15 kW, desde 01/01/2026): Potencia P1 23,324952 €/kW·año, P2 0,443770 €/kW·año; Energía P1 0,033261 €/kWh, P2 0,016409 €/kWh, P3 0,000077 €/kWh",
-      "MITECO Orden TED/1524/2025, de 23 de diciembre (BOE-A-2025-26705, BOE núm. 312 de 27/12/2025, cargos del sistema eléctrico 2026 tarifa 2.0TD): Potencia P1 4,379461 €/kW·año, P2 0,281653 €/kW·año; Energía P1 0,064292 €/kWh, P2 0,012858 €/kWh, P3 0,003215 €/kWh; total regulado Peajes+Cargos Potencia P1 27,704413 €/kW·año (+ margen comercialización PVPC 3,113000 €/kW·año según Orden ETU/1948/2016 solo si P1 ≤ 10 kW y P2 ≤ 10 kW conforme al RD 216/2014 = 30,817413 €/kW·año), Potencia P2 0,725423 €/kW·año",
-      "Ley 38/1992 de Impuestos Especiales art. 99.1 y 99.2 (AEAT): Impuesto Especial sobre la Electricidad (IEE) tipo general ordinario 5,11269632 % sobre Potencia + Energía (no sobre alquiler de contador) con cuota mínima residencial de 1,00 €/MWh (0,001 €/kWh)",
-      "AEAT (agenciatributaria.gob.es): tipos generales ordinarios (IEE 5,11269632 % e IVA 21 % sobre Potencia + Energía + IEE + Alquiler de contador ~0,81 €/mes; excluye rebajas temporales mar.–may. 2026)"
+      "CNMC Resolución de 23 de diciembre de 2026 (BOE-A-2026-27471, BOE núm. 322 de 29/12/2026, peajes de acceso 2027 tarifa 2.0TD ≤ 15 kW, desde 01/01/2027): Potencia P1 23,054645 €/kW·año, P2 0,431288 €/kW·año; Energía P1 0,030961 €/kWh, P2 0,015197 €/kWh, P3 0,000071 €/kWh",
+      "MITECO Orden TED/1395/2026, de 23 de diciembre (BOE-A-2026-27419, BOE núm. 322 de 29/12/2026, cargos del sistema eléctrico 2027 Segmento 1 / 2.0TD): Potencia P1 4,194775 €/kW·año, P2 0,269775 €/kW·año; Energía P1 0,061581 €/kWh, P2 0,012316 €/kWh, P3 0,003079 €/kWh; total regulado Peajes+Cargos 2027 Potencia P1 27,249420 €/kW·año (+ margen comercialización PVPC 3,113000 €/kW·año según Orden ETU/1948/2016 y Orden TEC/1366/2018 solo si P1 ≤ 10 kW y P2 ≤ 10 kW conforme al RD 216/2014 = 30,362420 €/kW·año), Potencia P2 0,701063 €/kW·año",
+      "Ley 38/1992 de Impuestos Especiales art. 99.1 y 99.2 (AEAT): Impuesto Especial sobre la Electricidad (IEE) tipo general ordinario 5,11269632 % sobre Potencia + Energía (no sobre alquiler de contador) con cuota mínima residencial de 1,00 €/MWh (0,001 €/kWh); histórico 2026 conserva CNMC 18/12/2025 (BOE-A-2025-26348), Orden TED/1524/2025 (BOE-A-2025-26705) y ventana temporal RDL 7/2026 (BOE-A-2026-6544, 22/03/2026–31/05/2026: IEE 0,5 % con mínimo 1 €/MWh e IVA 10 % si ≤ 10 kW)",
+      "AEAT (agenciatributaria.gob.es) y Orden IET/1491/2013 (BOE-A-2013-8561): en 2027 rigen los tipos generales ordinarios (IEE 5,11269632 % e IVA 21 % sobre Potencia + Energía + IEE + Alquiler de contador monofásico 0,81 €/mes)"
     ],
     "exclusions": [
-      "Aplicable a España Península y Baleares (IVA 21 %, tarifa 2.0TD ≤ 15 kW, periodo estándar de 30 días). Excluye IGIC de Canarias, IPSI de Ceuta y Melilla, el cargo de financiación del Bono Social 2026 (6,98 €/CUPS·año), los descuentos del Bono Social para consumidores vulnerables, la compensación de excedentes de autoconsumo solar, la tarifa de recarga de vehículo eléctrico y las rebajas fiscales temporales de marzo–mayo 2026 (RDL 7/2026)"
+      "Aplicable a España Península y Baleares (tarifa 2.0TD ≤ 15 kW, periodo estándar de 30 días). Excluye IGIC de Canarias, IPSI de Ceuta y Melilla, el cargo de financiación del Bono Social (FBS, ej. 6,98 €/CUPS·año en 2026), los descuentos del Bono Social para consumidores vulnerables, alquiler de contador trifásico (1,36 €/mes), la compensación de excedentes de autoconsumo solar y la tarifa de recarga de vehículo eléctrico"
     ],
     "assumptions": [
-      "Todos los importes se calculan en céntimos de euro exactos mediante aritmética entera BigInt (redondeo HALF_UP); la potencia fija se prorratea en 30/365 días por factura mensual e incluye el margen regulado PVPC de 3,113 €/kW·año en P1 únicamente cuando P1 ≤ 10 kW y P2 ≤ 10 kW (RD 216/2014); el IEE aplica el máximo entre 5,11269632 % y el mínimo legal de 1 €/MWh (art. 99.2 Ley 38/1992); el alquiler del contador digital monofásico se fija en 0,81 €/mes (sujeto a 21 % IVA, exento de IEE)"
+      "Todos los importes se calculan en céntimos de euro exactos mediante aritmética entera BigInt (redondeo HALF_UP); la potencia fija se prorratea en 30/365 días por factura mensual e incluye el margen regulado PVPC de 3,113 €/kW·año en P1 únicamente cuando P1 ≤ 10 kW y P2 ≤ 10 kW (RD 216/2014); el IEE aplica el máximo entre el tipo vigente y el mínimo legal de 1 €/MWh (art. 99.2 Ley 38/1992); el alquiler del contador digital monofásico se fija en 0,81 €/mes (sujeto a IVA, exento de IEE)"
     ]
   },
   "ruleSets": [
     {
-      "id": "es-luz-2td-2026",
+      "id": "es-luz-2td-2026-q1",
       "from": "2026-01-01",
+      "toExclusive": "2026-03-22",
+      "paramsRef": "es2026Std"
+    },
+    {
+      "id": "es-luz-2td-2026-rdl7",
+      "from": "2026-03-22",
+      "toExclusive": "2026-06-01",
+      "paramsRef": "es2026Rdl7"
+    },
+    {
+      "id": "es-luz-2td-2026-h2",
+      "from": "2026-06-01",
       "toExclusive": "2027-01-01",
-      "paramsRef": "es2026"
+      "paramsRef": "es2026Std"
+    },
+    {
+      "id": "es-luz-2td-2027",
+      "from": "2027-01-01",
+      "toExclusive": "2028-01-01",
+      "paramsRef": "es2027"
     }
   ],
   "format": {
@@ -197,7 +215,7 @@
     }
   ],
   "params": {
-    "es2026": {
+    "es2026Std": {
       "maxKwCenti": "1500",
       "pvpcMaxKwCenti": "1000",
       "maxMonthlyKwh": "5000",
@@ -211,7 +229,46 @@
       "ieeNum": "511269632",
       "ieeDen": "10000000000",
       "alquilerMonthlyCents": "81",
-      "ivaPct": "21",
+      "ivaUnder10Pct": "21",
+      "ivaOver10Pct": "21",
+      "optPowerDropMaxCenti": "115",
+      "optShiftMaxPct": "15"
+    },
+    "es2026Rdl7": {
+      "maxKwCenti": "1500",
+      "pvpcMaxKwCenti": "1000",
+      "maxMonthlyKwh": "5000",
+      "maxPct": "100",
+      "maxPriceMilliEur": "1500",
+      "potenciaP1RegulatedMicroEur": "27704413",
+      "pvpcMarginMicroEur": "3113000",
+      "potenciaP2AnnualMicroEur": "725423",
+      "billingDays": "30",
+      "yearDays": "365",
+      "ieeNum": "50000000",
+      "ieeDen": "10000000000",
+      "alquilerMonthlyCents": "81",
+      "ivaUnder10Pct": "10",
+      "ivaOver10Pct": "21",
+      "optPowerDropMaxCenti": "115",
+      "optShiftMaxPct": "15"
+    },
+    "es2027": {
+      "maxKwCenti": "1500",
+      "pvpcMaxKwCenti": "1000",
+      "maxMonthlyKwh": "5000",
+      "maxPct": "100",
+      "maxPriceMilliEur": "1500",
+      "potenciaP1RegulatedMicroEur": "27249420",
+      "pvpcMarginMicroEur": "3113000",
+      "potenciaP2AnnualMicroEur": "701063",
+      "billingDays": "30",
+      "yearDays": "365",
+      "ieeNum": "511269632",
+      "ieeDen": "10000000000",
+      "alquilerMonthlyCents": "81",
+      "ivaUnder10Pct": "21",
+      "ivaOver10Pct": "21",
       "optPowerDropMaxCenti": "115",
       "optShiftMaxPct": "15"
     }
@@ -583,11 +640,20 @@
       ]
     },
     {
+      "id": "appliedIvaPct",
+      "op": "logic.if",
+      "args": [
+        "$n.pvpcEligible",
+        "$p.ivaUnder10Pct",
+        "$p.ivaOver10Pct"
+      ]
+    },
+    {
       "id": "ivaCents",
       "op": "math.mulDivRound",
       "args": [
         "$n.ivaBaseCents",
-        "$p.ivaPct",
+        "$n.appliedIvaPct",
         {
           "int": "100"
         }
@@ -804,11 +870,20 @@
       ]
     },
     {
+      "id": "cfPowAppliedIvaPct",
+      "op": "logic.if",
+      "args": [
+        "$n.cfPowPvpcEligible",
+        "$p.ivaUnder10Pct",
+        "$p.ivaOver10Pct"
+      ]
+    },
+    {
       "id": "cfPowIvaCents",
       "op": "math.mulDivRound",
       "args": [
         "$n.cfPowIvaBaseCents",
-        "$p.ivaPct",
+        "$n.cfPowAppliedIvaPct",
         {
           "int": "100"
         }
@@ -1015,7 +1090,7 @@
       "op": "math.mulDivRound",
       "args": [
         "$n.cfShiftIvaBaseCents",
-        "$p.ivaPct",
+        "$n.appliedIvaPct",
         {
           "int": "100"
         }
@@ -1273,7 +1348,11 @@
       "ES-LUZ-16-HALF-UP-MIDPOINT-CHECK",
       "ES-LUZ-17-IEE-MIN-1EUR-MWH",
       "ES-LUZ-18-OVER-10KW-NO-PVPC-MARGIN",
-      "ES-LUZ-19-CROSS-10KW-PVPC-DROP"
+      "ES-LUZ-19-CROSS-10KW-PVPC-DROP",
+      "ES-LUZ-20-HIST-2026-03-21-STD",
+      "ES-LUZ-21-HIST-2026-03-22-RDL7-MIN-IEE",
+      "ES-LUZ-22-HIST-2026-05-31-RDL7-OVER10KW",
+      "ES-LUZ-23-HIST-2026-06-01-REVERT-STD"
     ]
   },
   "acceptance": {

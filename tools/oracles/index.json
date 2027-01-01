@@ -6,10 +6,10 @@
       "id": "ES-LUZ-01-DEFAULT-HOGAR-460KW-300KWH",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
-        "CNMC-Resolucion-2025-12-18-Peajes-2026",
-        "MITECO-Orden-TED-1524-2025-Cargos-2026",
+        "CNMC-Resolucion-2026-12-23-Peajes-2027-BOE-A-2026-27471",
+        "MITECO-Orden-TED-1395-2026-Cargos-2027-BOE-A-2026-27419",
         "AEAT-IEE-5.11269632-IVA-21"
       ],
       "input": {
@@ -26,43 +26,44 @@
         "pvpcEligible": true,
         "ieeMinApplied": false,
         "llanoPct": 25,
-        "potenciaP1Cents": "1165",
+        "potenciaP1Cents": "1148",
         "potenciaP2Cents": "27",
-        "potenciaTotalCents": "1192",
+        "potenciaTotalCents": "1175",
         "energiaP1Cents": "1755",
         "energiaP2Cents": "938",
         "energiaP3Cents": "1148",
         "energiaTotalCents": "3841",
-        "ieeBaseCents": "5033",
-        "ieeCents": "257",
+        "ieeBaseCents": "5016",
+        "ieeCents": "256",
         "alquilerCents": "81",
-        "ivaBaseCents": "5371",
-        "ivaCents": "1128",
-        "taxesTotalCents": "1385",
-        "totalMonthlyCents": "6499",
-        "totalAnnualCents": "77988",
+        "ivaBaseCents": "5353",
+        "ivaCents": "1124",
+        "taxesTotalCents": "1380",
+        "totalMonthlyCents": "6477",
+        "totalAnnualCents": "77724",
         "hasConsumption": true,
-        "effectiveGrossMilliEur": "217",
+        "effectiveGrossMilliEur": "216",
         "optPowerDropCenti": "115",
-        "optPowerGrossAnnualCents": "4440",
+        "optPowerGrossAnnualCents": "4368",
         "optShiftPct": 15,
         "optShiftKwhCenti": "4500",
         "optShiftGrossAnnualCents": "7548",
-        "optTotalAnnualCents": "11988"
+        "optTotalAnnualCents": "11916"
       },
       "derivation": [
         "Potencia P1 (<=10 kW PVPC) = 1165 cents; P2 = 27 cents -> 1192 cents; Energia = 3841 cents; IEE = 257 cents; Alquiler = 81 cents; IVA 21% = 1128 cents -> Total 64.99 EUR/mo",
         "Counterfactual 1.15 kW P1 drop (3.45 kW -> 61.29 EUR/mo) = 12 * 3.70 = 44.40 EUR/yr; counterfactual 15 pp (45 kWh/mo) shift (15/25/60 -> 58.70 EUR/mo) = 12 * 6.29 = 75.48 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-02-PISO-345KW-180KWH",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
-        "CNMC-Resolucion-2025-12-18-Peajes-2026",
-        "MITECO-Orden-TED-1524-2025-Cargos-2026"
+        "CNMC-Resolucion-2026-12-23-Peajes-2027-BOE-A-2026-27471",
+        "MITECO-Orden-TED-1395-2026-Cargos-2027-BOE-A-2026-27419"
       ],
       "input": {
         "p1Kw": "3,45",
@@ -77,32 +78,33 @@
       "expected": {
         "pvpcEligible": true,
         "llanoPct": 25,
-        "potenciaP1Cents": "874",
-        "potenciaP2Cents": "21",
-        "potenciaTotalCents": "895",
+        "potenciaP1Cents": "861",
+        "potenciaP2Cents": "20",
+        "potenciaTotalCents": "881",
         "energiaTotalCents": "2206",
-        "ieeCents": "159",
-        "ivaCents": "702",
-        "totalMonthlyCents": "4043",
-        "totalAnnualCents": "48516",
-        "effectiveGrossMilliEur": "225",
-        "optPowerGrossAnnualCents": "4452",
+        "ieeCents": "158",
+        "ivaCents": "698",
+        "totalMonthlyCents": "4024",
+        "totalAnnualCents": "48288",
+        "effectiveGrossMilliEur": "224",
+        "optPowerGrossAnnualCents": "4380",
         "optShiftKwhCenti": "2700",
-        "optShiftGrossAnnualCents": "4548",
-        "optTotalAnnualCents": "9000"
+        "optShiftGrossAnnualCents": "4524",
+        "optTotalAnnualCents": "8904"
       },
       "derivation": [
         "Small apartment 3.45 kW / 180 kWh: 40.43 EUR/mo; counterfactual power drop = 12*(40.43-36.72) = 44.52 EUR/yr; counterfactual 15 pp (27 kWh/mo) shift = 12*(40.43-36.64) = 45.48 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-03-FAMILIA-575KW-450KWH",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
-        "CNMC-Resolucion-2025-12-18-Peajes-2026",
-        "MITECO-Orden-TED-1524-2025-Cargos-2026"
+        "CNMC-Resolucion-2026-12-23-Peajes-2027-BOE-A-2026-27471",
+        "MITECO-Orden-TED-1395-2026-Cargos-2027-BOE-A-2026-27419"
       ],
       "input": {
         "p1Kw": "5,75",
@@ -117,32 +119,33 @@
       "expected": {
         "pvpcEligible": true,
         "llanoPct": 25,
-        "potenciaP1Cents": "1456",
-        "potenciaP2Cents": "34",
-        "potenciaTotalCents": "1490",
+        "potenciaP1Cents": "1435",
+        "potenciaP2Cents": "33",
+        "potenciaTotalCents": "1468",
         "energiaTotalCents": "6007",
-        "ieeCents": "383",
-        "ivaCents": "1672",
-        "totalMonthlyCents": "9633",
-        "totalAnnualCents": "115596",
-        "effectiveGrossMilliEur": "214",
-        "optPowerGrossAnnualCents": "4440",
+        "ieeCents": "382",
+        "ivaCents": "1667",
+        "totalMonthlyCents": "9605",
+        "totalAnnualCents": "115260",
+        "effectiveGrossMilliEur": "213",
+        "optPowerGrossAnnualCents": "4368",
         "optShiftKwhCenti": "6750",
         "optShiftGrossAnnualCents": "11328",
-        "optTotalAnnualCents": "15768"
+        "optTotalAnnualCents": "15696"
       },
       "derivation": [
         "Family home 5.75 kW / 450 kWh: 96.33 EUR/mo; counterfactual power drop = 44.40 EUR/yr; counterfactual 15 pp (67.5 kWh/mo) shift = 113.28 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-04-EV-DUAL-345-730KW-650KWH",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
-        "CNMC-Resolucion-2025-12-18-Peajes-2026",
-        "MITECO-Orden-TED-1524-2025-Cargos-2026"
+        "CNMC-Resolucion-2026-12-23-Peajes-2027-BOE-A-2026-27471",
+        "MITECO-Orden-TED-1395-2026-Cargos-2027-BOE-A-2026-27419"
       ],
       "input": {
         "p1Kw": "3,45",
@@ -157,32 +160,33 @@
       "expected": {
         "pvpcEligible": true,
         "llanoPct": 15,
-        "potenciaP1Cents": "874",
-        "potenciaP2Cents": "44",
-        "potenciaTotalCents": "918",
+        "potenciaP1Cents": "861",
+        "potenciaP2Cents": "42",
+        "potenciaTotalCents": "903",
         "energiaP1Cents": "1901",
         "energiaP2Cents": "1219",
         "energiaP3Cents": "3868",
         "energiaTotalCents": "6988",
-        "ieeCents": "404",
-        "ivaCents": "1762",
-        "totalMonthlyCents": "10153",
-        "totalAnnualCents": "121836",
+        "ieeCents": "403",
+        "ivaCents": "1759",
+        "totalMonthlyCents": "10134",
+        "totalAnnualCents": "121608",
         "effectiveGrossMilliEur": "156",
-        "optPowerGrossAnnualCents": "4440",
+        "optPowerGrossAnnualCents": "4368",
         "optShiftKwhCenti": "9750",
-        "optShiftGrossAnnualCents": "16380",
-        "optTotalAnnualCents": "20820"
+        "optShiftGrossAnnualCents": "16368",
+        "optTotalAnnualCents": "20736"
       },
       "derivation": [
         "Dual-power EV (3.45 kW P1 / 7.30 kW P2): 101.53 EUR/mo; counterfactual power drop = 44.40 EUR/yr; counterfactual 15 pp (97.5 kWh/mo) shift = 163.80 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-05-ZERO-KWH-FIXED-ONLY",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "es-luz-2td/zero-kwh-div-guard"
       ],
@@ -197,32 +201,33 @@
         "priceP3": "0,085"
       },
       "expected": {
-        "potenciaTotalCents": "1192",
+        "potenciaTotalCents": "1175",
         "energiaTotalCents": "0",
-        "ieeBaseCents": "1192",
-        "ieeCents": "61",
+        "ieeBaseCents": "1175",
+        "ieeCents": "60",
         "ieeMinApplied": false,
         "alquilerCents": "81",
-        "ivaBaseCents": "1334",
-        "ivaCents": "280",
-        "totalMonthlyCents": "1614",
-        "totalAnnualCents": "19368",
+        "ivaBaseCents": "1316",
+        "ivaCents": "276",
+        "totalMonthlyCents": "1592",
+        "totalAnnualCents": "19104",
         "hasConsumption": false,
         "effectiveGrossMilliEur": "0",
-        "optPowerGrossAnnualCents": "4440",
+        "optPowerGrossAnnualCents": "4380",
         "optShiftKwhCenti": "0",
         "optShiftGrossAnnualCents": "0",
-        "optTotalAnnualCents": "4440"
+        "optTotalAnnualCents": "4380"
       },
       "derivation": [
         "0 kWh leaves Potencia (11.92 EUR) + IEE (0.61 EUR) + Alquiler (0.81 EUR) + 21% IVA (2.80 EUR) = 16.14 EUR/mo; guards /kWh division by zero"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-06-ZERO-KW-ZERO-KWH-METER-ONLY",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "AEAT-IEE-5.11269632-IVA-21"
       ],
@@ -253,13 +258,14 @@
       },
       "derivation": [
         "Proves Alquiler contador (0.81 EUR) is NOT subject to IEE (0.00 EUR) but IS subject to 21% IVA (0.17 EUR) -> 0.98 EUR/mo"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-07-ALL-PUNTA-100PCT",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "es-luz-2td/period-split-extremes"
       ],
@@ -279,23 +285,24 @@
         "energiaP2Cents": "0",
         "energiaP3Cents": "0",
         "energiaTotalCents": "5850",
-        "ieeCents": "360",
-        "ivaCents": "1571",
-        "totalMonthlyCents": "9054",
-        "effectiveGrossMilliEur": "302",
-        "optPowerGrossAnnualCents": "4440",
+        "ieeCents": "359",
+        "ivaCents": "1568",
+        "totalMonthlyCents": "9033",
+        "effectiveGrossMilliEur": "301",
+        "optPowerGrossAnnualCents": "4392",
         "optShiftGrossAnnualCents": "7536",
-        "optTotalAnnualCents": "11976"
+        "optTotalAnnualCents": "11928"
       },
       "derivation": [
         "100% Punta yields 90.54 EUR/mo; counterfactual 15 pp shift (85/0/15 -> 84.26 EUR/mo) = 12 * 6.28 = 75.36 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-08-ALL-VALLE-100PCT",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "es-luz-2td/period-split-extremes"
       ],
@@ -315,24 +322,25 @@
         "energiaP2Cents": "0",
         "energiaP3Cents": "2550",
         "energiaTotalCents": "2550",
-        "ieeCents": "191",
-        "ivaCents": "843",
-        "totalMonthlyCents": "4857",
-        "effectiveGrossMilliEur": "162",
+        "ieeCents": "190",
+        "ivaCents": "839",
+        "totalMonthlyCents": "4835",
+        "effectiveGrossMilliEur": "161",
         "optShiftPct": 0,
         "optShiftKwhCenti": "0",
         "optShiftGrossAnnualCents": "0",
-        "optTotalAnnualCents": "4440"
+        "optTotalAnnualCents": "4368"
       },
       "derivation": [
         "100% Valle consumption cuts bill to 48.57 EUR/mo and leaves 0 percentage points of Punta available to shift"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-09-ALL-LLANO-100PCT",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "es-luz-2td/period-split-extremes"
       ],
@@ -352,20 +360,21 @@
         "energiaP2Cents": "3750",
         "energiaP3Cents": "0",
         "energiaTotalCents": "3750",
-        "totalMonthlyCents": "6384",
+        "totalMonthlyCents": "6362",
         "optShiftPct": 0,
         "optShiftGrossAnnualCents": "0",
-        "optTotalAnnualCents": "4440"
+        "optTotalAnnualCents": "4380"
       },
       "derivation": [
         "0% Punta + 0% Valle assigns 100% to Llano -> 63.84 EUR/mo total"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-10-FLAT-MERCADO-LIBRE-24H",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "es-luz-2td/flat-mercado-libre"
       ],
@@ -381,20 +390,21 @@
       },
       "expected": {
         "energiaTotalCents": "4351",
-        "totalMonthlyCents": "7147",
-        "optPowerGrossAnnualCents": "4428",
+        "totalMonthlyCents": "7127",
+        "optPowerGrossAnnualCents": "4392",
         "optShiftGrossAnnualCents": "0",
-        "optTotalAnnualCents": "4428"
+        "optTotalAnnualCents": "4392"
       },
       "derivation": [
         "Flat 24h tariff (0.145 EUR/kWh): counterfactual shift saves 0.00 EUR/yr; counterfactual power drop = 12*(71.47-67.78) = 44.28 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-11-INVERTED-SPREAD-ZERO-SHIFT",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "es-luz-2td/inverted-spread-guard"
       ],
@@ -410,19 +420,20 @@
       },
       "expected": {
         "energiaTotalCents": "3090",
-        "totalMonthlyCents": "5544",
+        "totalMonthlyCents": "5522",
         "optShiftGrossAnnualCents": "0",
-        "optTotalAnnualCents": "4440"
+        "optTotalAnnualCents": "4380"
       },
       "derivation": [
         "When P1 < P3, counterfactual shift bill (57.73 EUR) exceeds current bill (55.44 EUR) -> floored at 0.00 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-12-LOW-P1-BELOW-115KW",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "es-luz-2td/power-drop-cap"
       ],
@@ -437,23 +448,24 @@
         "priceP3": "0,085"
       },
       "expected": {
-        "potenciaP1Cents": "203",
-        "potenciaTotalCents": "230",
-        "totalMonthlyCents": "5276",
+        "potenciaP1Cents": "200",
+        "potenciaTotalCents": "227",
+        "totalMonthlyCents": "5272",
         "optPowerDropCenti": "80",
-        "optPowerGrossAnnualCents": "3096",
-        "optShiftGrossAnnualCents": "7560",
-        "optTotalAnnualCents": "10656"
+        "optPowerGrossAnnualCents": "3048",
+        "optShiftGrossAnnualCents": "7548",
+        "optTotalAnnualCents": "10596"
       },
       "derivation": [
         "When P1 is 0.80 kW (< 1.15 kW), counterfactual drop to 0.00 kW saves 12*(52.76-50.18) = 30.96 EUR/yr; counterfactual shift saves 12*(52.76-46.46) = 75.60 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-13-LOW-PUNTA-BELOW-15PCT",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "es-luz-2td/shift-pct-cap"
       ],
@@ -470,23 +482,24 @@
       "expected": {
         "llanoPct": 22,
         "energiaTotalCents": "3078",
-        "totalMonthlyCents": "5528",
+        "totalMonthlyCents": "5507",
         "optShiftPct": 8,
         "optShiftKwhCenti": "2400",
         "optShiftGrossAnnualCents": "4020",
-        "optTotalAnnualCents": "8460"
+        "optTotalAnnualCents": "8388"
       },
       "derivation": [
         "When Punta is 8% (< 15%), counterfactual 8 pp (24 kWh/mo) shift saves 12*(55.28-51.93) = 40.20 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-14-MAX-2TD-15KW-5000KWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
-        "CNMC-Resolucion-2025-12-18-Peajes-2026",
+        "CNMC-Resolucion-2026-12-23-Peajes-2027-BOE-A-2026-27471",
         "RD-216-2014-PVPC-10kW-Cap"
       ],
       "input": {
@@ -502,28 +515,29 @@
       "expected": {
         "pvpcEligible": false,
         "llanoPct": 30,
-        "potenciaP1Cents": "3416",
-        "potenciaP2Cents": "89",
-        "potenciaTotalCents": "3505",
+        "potenciaP1Cents": "3360",
+        "potenciaP2Cents": "86",
+        "potenciaTotalCents": "3446",
         "energiaTotalCents": "70500",
-        "ieeCents": "3784",
-        "ivaCents": "16353",
-        "totalMonthlyCents": "94223",
-        "totalAnnualCents": "1130676",
+        "ieeCents": "3781",
+        "ivaCents": "16340",
+        "totalMonthlyCents": "94148",
+        "totalAnnualCents": "1129776",
         "effectiveGrossMilliEur": "188",
-        "optPowerGrossAnnualCents": "4008",
+        "optPowerGrossAnnualCents": "3948",
         "optShiftGrossAnnualCents": "125916",
-        "optTotalAnnualCents": "129924"
+        "optTotalAnnualCents": "129864"
       },
       "derivation": [
         "Maximum 2.0TD ceiling (15.00 kW > 10 kW): 942.23 EUR/mo; counterfactual 1.15 kW drop (13.85 kW -> 938.89 EUR/mo) = 40.08 EUR/yr; counterfactual shift = 1,259.16 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-15-HIGH-VOLATILITY-SPIKE",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "es-luz-2td/pvpc-spike"
       ],
@@ -540,24 +554,25 @@
       "expected": {
         "llanoPct": 30,
         "energiaTotalCents": "12360",
-        "ieeCents": "693",
-        "ivaCents": "3008",
-        "totalMonthlyCents": "17334",
+        "ieeCents": "692",
+        "ivaCents": "3005",
+        "totalMonthlyCents": "17313",
         "effectiveGrossMilliEur": "433",
-        "optPowerGrossAnnualCents": "4440",
+        "optPowerGrossAnnualCents": "4392",
         "optShiftKwhCenti": "6000",
-        "optShiftGrossAnnualCents": "27468",
-        "optTotalAnnualCents": "31908"
+        "optShiftGrossAnnualCents": "27480",
+        "optTotalAnnualCents": "31872"
       },
       "derivation": [
         "High spike (0.450/0.280/0.150 EUR/kWh): 173.34 EUR/mo; counterfactual 15 pp (60 kWh/mo) shift = 12*(173.34-150.45) = 274.68 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-16-HALF-UP-MIDPOINT-CHECK",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "es-luz-2td/half-up-rounding"
       ],
@@ -573,32 +588,33 @@
       },
       "expected": {
         "llanoPct": 34,
-        "potenciaP1Cents": "583",
-        "potenciaP2Cents": "21",
-        "potenciaTotalCents": "604",
+        "potenciaP1Cents": "574",
+        "potenciaP2Cents": "20",
+        "potenciaTotalCents": "594",
         "energiaP1Cents": "759",
         "energiaP2Cents": "514",
         "energiaP3Cents": "321",
         "energiaTotalCents": "1594",
         "ieeCents": "112",
-        "ivaCents": "502",
-        "totalMonthlyCents": "2893",
-        "totalAnnualCents": "34716",
-        "effectiveGrossMilliEur": "235",
-        "optPowerGrossAnnualCents": "4452",
+        "ivaCents": "500",
+        "totalMonthlyCents": "2881",
+        "totalAnnualCents": "34572",
+        "effectiveGrossMilliEur": "234",
+        "optPowerGrossAnnualCents": "4380",
         "optShiftKwhCenti": "1845",
         "optShiftGrossAnnualCents": "3048",
-        "optTotalAnnualCents": "7500"
+        "optTotalAnnualCents": "7428"
       },
       "derivation": [
         "Verifies exact BigInt HALF_UP across non-round inputs: 28.93 EUR/mo; counterfactual power drop = 44.52 EUR/yr; counterfactual 15 pp (18.45 kWh/mo) shift = 30.48 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-17-IEE-MIN-1EUR-MWH",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "Ley-38-1992-art-99.2-IEE-Min-1EUR-MWh"
       ],
@@ -614,28 +630,29 @@
       },
       "expected": {
         "ieeMinApplied": true,
-        "potenciaTotalCents": "1192",
+        "potenciaTotalCents": "1175",
         "energiaTotalCents": "500",
         "ieeCents": "500",
-        "ivaCents": "477",
-        "totalMonthlyCents": "2750",
-        "totalAnnualCents": "33000",
-        "optPowerGrossAnnualCents": "4224",
+        "ivaCents": "474",
+        "totalMonthlyCents": "2730",
+        "totalAnnualCents": "32760",
+        "optPowerGrossAnnualCents": "4176",
         "optShiftGrossAnnualCents": "0",
-        "optTotalAnnualCents": "4224"
+        "optTotalAnnualCents": "4176"
       },
       "derivation": [
         "At 5,000 kWh and 0.001 EUR/kWh, Ley 38/1992 art. 99.2 minimum IEE = 5.00 EUR governs both current (27.50 EUR) and power-drop counterfactual (23.98 EUR) -> 12*3.52 = 42.24 EUR/yr (no IEE savings)"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-18-OVER-10KW-NO-PVPC-MARGIN",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "RD-216-2014-PVPC-10kW-Cap",
-        "CNMC-Resolucion-2025-12-18-Peajes-2026"
+        "CNMC-Resolucion-2026-12-23-Peajes-2027-BOE-A-2026-27471"
       ],
       "input": {
         "p1Kw": "11,50",
@@ -649,27 +666,28 @@
       },
       "expected": {
         "pvpcEligible": false,
-        "potenciaP1Cents": "2619",
-        "potenciaP2Cents": "69",
-        "potenciaTotalCents": "2688",
+        "potenciaP1Cents": "2576",
+        "potenciaP2Cents": "66",
+        "potenciaTotalCents": "2642",
         "energiaTotalCents": "5120",
-        "ieeCents": "399",
-        "ivaCents": "1740",
-        "totalMonthlyCents": "10028",
-        "totalAnnualCents": "120336",
-        "optPowerGrossAnnualCents": "3984",
+        "ieeCents": "397",
+        "ivaCents": "1730",
+        "totalMonthlyCents": "9970",
+        "totalAnnualCents": "119640",
+        "optPowerGrossAnnualCents": "3936",
         "optShiftGrossAnnualCents": "10068",
-        "optTotalAnnualCents": "14052"
+        "optTotalAnnualCents": "14004"
       },
       "derivation": [
         "At 11.50 kW (> 10 kW PVPC cap per RD 216/2014), 3.113 EUR/kW*yr PVPC margin is omitted -> 100.28 EUR/mo; counterfactual 1.15 kW drop (10.35 kW -> 96.96 EUR/mo) = 39.84 EUR/yr"
-      ]
+      ],
+      "evaluationDate": "2027-01-01"
     },
     {
       "id": "ES-LUZ-19-CROSS-10KW-PVPC-DROP",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "es-luz-2td-2026",
+      "ruleVersion": "es-luz-2td-2027",
       "sourceRefs": [
         "RD-216-2014-PVPC-10kW-Cap",
         "es-luz-2td/counterfactual-cross-10kw"
@@ -686,14 +704,173 @@
       },
       "expected": {
         "pvpcEligible": false,
-        "totalMonthlyCents": "8059",
+        "totalMonthlyCents": "8009",
         "optPowerDropCenti": "115",
-        "optPowerGrossAnnualCents": "348",
-        "optShiftGrossAnnualCents": "7560",
-        "optTotalAnnualCents": "7908"
+        "optPowerGrossAnnualCents": "288",
+        "optShiftGrossAnnualCents": "7548",
+        "optTotalAnnualCents": "7836"
       },
       "derivation": [
         "Dropping P1 from 10.50 kW (non-PVPC, 80.59 EUR/mo) to 9.35 kW crosses into <=10 kW PVPC (+3.113 EUR/kW*yr margin, 80.30 EUR/mo) -> exact counterfactual savings 12*(80.59-80.30) = 3.48 EUR/yr"
+      ],
+      "evaluationDate": "2027-01-01"
+    },
+    {
+      "id": "ES-LUZ-20-HIST-2026-03-21-STD",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "es-luz-2td-2026-q1",
+      "evaluationDate": "2026-03-21",
+      "sourceRefs": [
+        "CNMC-BOE-A-2025-26348",
+        "MITECO-BOE-A-2025-26705",
+        "AEAT-IEE-5.11269632-IVA-21"
+      ],
+      "input": {
+        "p1Kw": "4,00",
+        "p2Kw": "4,00",
+        "monthlyKwh": "300",
+        "puntaPct": "25",
+        "vallePct": "25",
+        "priceP1": "0,200",
+        "priceP2": "0,150",
+        "priceP3": "0,100"
+      },
+      "expected": {
+        "pvpcEligible": true,
+        "ieeMinApplied": false,
+        "llanoPct": 50,
+        "potenciaP1Cents": "1013",
+        "potenciaP2Cents": "24",
+        "potenciaTotalCents": "1037",
+        "energiaTotalCents": "4500",
+        "ieeBaseCents": "5537",
+        "ieeCents": "283",
+        "alquilerCents": "81",
+        "ivaBaseCents": "5901",
+        "ivaCents": "1239",
+        "totalMonthlyCents": "7140"
+      },
+      "derivation": [
+        "Day before RDL 7/2026 (2026-03-21): 2026 standard IEE 5.11269632% (2.83 EUR) + 21% IVA (12.39 EUR) = 71.40 EUR/mo"
+      ]
+    },
+    {
+      "id": "ES-LUZ-21-HIST-2026-03-22-RDL7-MIN-IEE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "es-luz-2td-2026-rdl7",
+      "evaluationDate": "2026-03-22",
+      "sourceRefs": [
+        "RDL-7-2026-BOE-A-2026-6544",
+        "Ley-38-1992-art-99.2-IEE-Min-1EUR-MWh"
+      ],
+      "input": {
+        "p1Kw": "4,00",
+        "p2Kw": "4,00",
+        "monthlyKwh": "300",
+        "puntaPct": "25",
+        "vallePct": "25",
+        "priceP1": "0,200",
+        "priceP2": "0,150",
+        "priceP3": "0,100"
+      },
+      "expected": {
+        "pvpcEligible": true,
+        "ieeMinApplied": true,
+        "llanoPct": 50,
+        "potenciaP1Cents": "1013",
+        "potenciaP2Cents": "24",
+        "potenciaTotalCents": "1037",
+        "energiaTotalCents": "4500",
+        "ieeBaseCents": "5537",
+        "ieeCents": "30",
+        "alquilerCents": "81",
+        "ivaBaseCents": "5648",
+        "ivaCents": "565",
+        "totalMonthlyCents": "6213"
+      },
+      "derivation": [
+        "First day of RDL 7/2026 (2026-03-22): 0.5% IEE (0.28 EUR) floored at 1 EUR/MWh minimum (0.30 EUR), plus 10% IVA (<=10 kW) = 5.65 EUR -> 62.13 EUR/mo"
+      ]
+    },
+    {
+      "id": "ES-LUZ-22-HIST-2026-05-31-RDL7-OVER10KW",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "es-luz-2td-2026-rdl7",
+      "evaluationDate": "2026-05-31",
+      "sourceRefs": [
+        "RDL-7-2026-BOE-A-2026-6544",
+        "RD-216-2014-PVPC-10kW-Cap"
+      ],
+      "input": {
+        "p1Kw": "11,00",
+        "p2Kw": "4,00",
+        "monthlyKwh": "300",
+        "puntaPct": "25",
+        "vallePct": "25",
+        "priceP1": "0,200",
+        "priceP2": "0,150",
+        "priceP3": "0,100"
+      },
+      "expected": {
+        "pvpcEligible": false,
+        "ieeMinApplied": false,
+        "llanoPct": 50,
+        "potenciaP1Cents": "2505",
+        "potenciaP2Cents": "24",
+        "potenciaTotalCents": "2529",
+        "energiaTotalCents": "4500",
+        "ieeBaseCents": "7029",
+        "ieeCents": "35",
+        "alquilerCents": "81",
+        "ivaBaseCents": "7145",
+        "ivaCents": "1500",
+        "totalMonthlyCents": "8645"
+      },
+      "derivation": [
+        "Last day of RDL 7/2026 (2026-05-31) with P1=11 kW (>10 kW): 0.5% IEE = 0.35 EUR (>0.30 EUR min), 21% IVA applies (>10 kW) = 15.00 EUR -> 86.45 EUR/mo"
+      ]
+    },
+    {
+      "id": "ES-LUZ-23-HIST-2026-06-01-REVERT-STD",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "es-luz-2td-2026-h2",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "CNMC-BOE-A-2025-26348",
+        "MITECO-BOE-A-2025-26705",
+        "AEAT-2026-Reversion"
+      ],
+      "input": {
+        "p1Kw": "10,00",
+        "p2Kw": "10,00",
+        "monthlyKwh": "200",
+        "puntaPct": "25",
+        "vallePct": "25",
+        "priceP1": "0,200",
+        "priceP2": "0,150",
+        "priceP3": "0,100"
+      },
+      "expected": {
+        "pvpcEligible": true,
+        "ieeMinApplied": false,
+        "llanoPct": 50,
+        "potenciaP1Cents": "2533",
+        "potenciaP2Cents": "60",
+        "potenciaTotalCents": "2593",
+        "energiaTotalCents": "3000",
+        "ieeBaseCents": "5593",
+        "ieeCents": "286",
+        "alquilerCents": "81",
+        "ivaBaseCents": "5960",
+        "ivaCents": "1252",
+        "totalMonthlyCents": "7212"
+      },
+      "derivation": [
+        "Reversion to standard 2026 rates on 2026-06-01 (conditional extension did not trigger): IEE 5.11269632% (2.86 EUR) + 21% IVA (12.52 EUR) -> 72.12 EUR/mo"
       ]
     }
   ],
@@ -752,7 +929,7 @@
         "outputId": "totalMonthlyCents",
         "valid": [
           "4,60",
-          6499
+          6477
         ],
         "cases": [
           [
@@ -773,11 +950,11 @@
           ],
           [
             "3,45",
-            6129
+            6113
           ],
           [
             "5,75",
-            6869
+            6843
           ]
         ]
       },
@@ -787,7 +964,7 @@
         "outputId": "totalMonthlyCents",
         "valid": [
           "300",
-          6499
+          6477
         ],
         "cases": [
           [
@@ -808,11 +985,11 @@
           ],
           [
             "0",
-            1614
+            1592
           ],
           [
             "500",
-            9755
+            9733
           ]
         ]
       },
@@ -822,7 +999,7 @@
         "outputId": "totalMonthlyCents",
         "valid": [
           "45",
-          6499
+          6477
         ],
         "cases": [
           [
@@ -843,11 +1020,11 @@
           ],
           [
             "69",
-            6133
+            6112
           ],
           [
             "70",
-            6117
+            6095
           ]
         ]
       },
@@ -912,26 +1089,26 @@
         ]
       },
       "powerDropThreshold115": {
-        "basis": "ES-LUZ-BOUNDARY-P1-DROP-115: Crossing p1Kw 1,14 -> 1,15 -> 1,16 kW caps 12x30-day counterfactual P1-drop savings at 4440 cents (44.40 EUR/yr)",
+        "basis": "ES-LUZ-BOUNDARY-P1-DROP-115: Crossing p1Kw 1,14 -> 1,15 -> 1,16 kW caps power-drop step at 1,15 kW (43.20 -> 43.68 -> 43.92 EUR/yr due to 1-cent rounding)",
         "field": "p1Kw",
         "outputId": "optPowerGrossAnnualCents",
         "before": [
           {
             "p1Kw": "1,14"
           },
-          4416
+          4320
         ],
         "at": [
           {
             "p1Kw": "1,15"
           },
-          4440
+          4368
         ],
         "after": [
           {
             "p1Kw": "1,16"
           },
-          4440
+          4392
         ]
       },
       "pvpcCap10Kw": {
